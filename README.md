@@ -16,11 +16,11 @@
 
 Создал сеть `hw4-network` и подсеть `hw4-subnet` с диапазоном `10.10.0.0/24` в зоне `ru-central1-d`. Создал ВМ `vm-1` с Ubuntu 24.04 LTS, подключил её к этой подсети. Конфигурация: 2 vCPU (20%), 2 ГиБ RAM, HDD 10 ГиБ. Резервное копирование отключено.
 
-![Сеть и подсеть](screenshots/02-network-subnet.png)
+![Сеть и подсеть](screenshots/02-network-subnet-updated.png)
 
 Внутренний IP `vm-1` — `10.10.0.6`, первоначальный публичный IP — `153.51.171.18`. Публичный IP был нужен для первоначального подключения и установки Nginx. На следующем этапе его отвязал.
 
-![Сетевой интерфейс первой ВМ](screenshots/03-vm1-network.png)
+![Сетевой интерфейс первой ВМ](screenshots/03-vm1-network-updated.png)
 
 Подключился к машине по SSH с ключом и выполнил:
 
@@ -31,7 +31,7 @@ ip -brief address
 
 Получил имя `vm-1` и адрес интерфейса `eth0` — `10.10.0.6/24`.
 
-![Результат выполнения команд по SSH](screenshots/04-ssh.png)
+![Результат выполнения команд по SSH](screenshots/04-ssh-updated.png)
 
 ## 8 баллов — ВМ за балансировщиком
 
@@ -85,9 +85,9 @@ flowchart TD
 
 Создал внешний Application Load Balancer `hw4-balancer` с публичным адресом `51.250.86.182`, HTTP-обработчиком на порту 80 и роутером `hw4-router`. Роутер направляет запросы в `hw4-backend-group`, связанный с `hw4-target-group`. В целевой группе две серверные ВМ. Режим балансировки — Round Robin, проверка состояния — HTTP-запрос на `/` через порт 80.
 
-![Целевая группа](screenshots/05-target-group.png)
+![Целевая группа](screenshots/05-target-group-updated.png)
 
-![Балансировщик](screenshots/09-balancer.png)
+![Балансировщик](screenshots/09-balancer-updated.png)
 
 Для ограничения доступа использовал группы безопасности:
 
@@ -103,11 +103,11 @@ flowchart TD
 
 У серверов оставил только `hw4-vm-sg`, у SSH-шлюза — `hw4-test-sg`. Публичные IP серверов отвязал. Доступ по SSH к ним осуществляется через `vm-2`. Прямой доступ к прикладному порту 80 с `vm-2` запрещён.
 
-![Правила балансировщика](screenshots/06-lb-security.png)
+![Правила балансировщика](screenshots/06-lb-security-updated.png)
 
 ![Итоговые правила серверных ВМ: HTTP от балансировщика, SSH от шлюза](screenshots/15-backend-security.png)
 
-![Первоначальные правила SSH-шлюза](screenshots/07-gateway-security.png)
+![Первоначальные правила SSH-шлюза](screenshots/07-gateway-security-updated.png)
 
 ![Отсутствие публичных IP у серверных ВМ](screenshots/08-private-vms.png)
 
