@@ -1,0 +1,9 @@
+.DS_Store
+__MACOSX/
+*.zip
+.env
+.env.*
+.ssh/
+*.pem
+*.key
+*~
